@@ -407,24 +407,33 @@ def main():
             "不缩放、不裁剪、不重采样。"
         ),
         formatter_class=argparse.RawTextHelpFormatter,
+        add_help=False,
     )
 
     parser.add_argument(
-        "-m",
-        "--mode",
-        choices=[
-            "h",
-            "v",
-            "horizontal",
-            "vertical",
-        ],
-        default="h",
-        help=(
-            "拼接方向：\n"
-            "  h / horizontal   横向拼接（默认）\n"
-            "  v / vertical     纵向拼接"
-        ),
+        "--help",
+        action="help",
+        help="显示帮助信息并退出。",
     )
+
+    direction_group = parser.add_mutually_exclusive_group()
+    direction_group.add_argument(
+        "-h",
+        "--horizontal",
+        dest="mode",
+        action="store_const",
+        const="h",
+        help="横向拼接（默认）。",
+    )
+    direction_group.add_argument(
+        "-v",
+        "--vertical",
+        dest="mode",
+        action="store_const",
+        const="v",
+        help="纵向拼接。",
+    )
+    parser.set_defaults(mode="h")
 
     input_group = parser.add_mutually_exclusive_group(
         required=True
@@ -532,7 +541,7 @@ def main():
 
         images = open_images(input_paths)
 
-        if args.mode in ("h", "horizontal"):
+        if args.mode == "h":
             result = stitch_horizontal(images)
             mode_name = "横向"
         else:
