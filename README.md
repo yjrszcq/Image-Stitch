@@ -29,7 +29,7 @@ python image-stitch.py [参数]
 查看帮助：
 
 ```bash
-python image-stitch.py -h
+python image-stitch.py --help
 ```
 
 ## 参数
@@ -38,11 +38,15 @@ python image-stitch.py -h
 |---|---|---|
 | `-i FILE` / `--image FILE` | 指定输入图片，可重复使用 | 无 |
 | `-d [DIR]` / `--dir [DIR]` | 拼接目录中的全部图片；只写 `-d` 时使用当前目录 | 无 |
-| `-m MODE` / `--mode MODE` | `h`/`horizontal` 横向，`v`/`vertical` 纵向 | `h` |
+| `-h` / `--horizontal` | 横向拼接 | 默认启用 |
+| `-v` / `--vertical` | 纵向拼接 | 否 |
+| `--help` | 显示帮助信息并退出 | 无 |
 | `-f FORMAT` / `--format FORMAT` | 显式指定输出格式 | 自动判断 |
 | `-o [FILE]` / `--output [FILE]` | 输出文件路径，可省略值 | 自动 |
 
 `-i` 和 `-d` 互斥，不能同时使用。
+
+`-h` 和 `-v` 互斥，不能同时使用；不指定方向时默认横向。
 
 ---
 
@@ -414,13 +418,13 @@ python image-stitch.py \
 也可以显式指定：
 
 ```bash
--m h
+-h
 ```
 
 或：
 
 ```bash
---mode horizontal
+--horizontal
 ```
 
 输出宽度为所有图片宽度之和，输出高度为最大图片高度。
@@ -433,13 +437,13 @@ python image-stitch.py \
 ## 纵向
 
 ```bash
--m v
+-v
 ```
 
 或：
 
 ```bash
---mode vertical
+--vertical
 ```
 
 输出高度为所有图片高度之和，输出宽度为最大图片宽度。
@@ -497,7 +501,7 @@ JPEG 本身为有损格式。
 1. 至少需要两张图片。
 2. `-i` 与 `-d` 不能同时使用。
 3. `-d` 不指定路径时默认当前目录。
-4. `-m` 不指定时默认横向。
+4. 不指定 `-h` / `-v` 时默认横向；查看帮助请使用 `--help`。
 5. 不同尺寸图片不会自动缩放。
 6. PNG 和 WebP Lossless 为无损输出。
 7. JPEG 本身为有损格式。
